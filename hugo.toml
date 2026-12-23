@@ -4,6 +4,7 @@
   use_logo = false
   logo = "logo.webp"
   logo_text = ""
+  show_hero_cta = true
 
 [taxonomies]
   genre = "genres"
