@@ -36,7 +36,7 @@
     "applicationCategory" (.Params.application_category | default "Game")
     "operatingSystem" (.Params.operating_system | default "Web")
   -}}
-  {{- with .Params.developer -}}
+  {{- with (strings.TrimSpace (.Params.developer | default "")) -}}
     {{- $schema = merge $schema (dict "author" (dict "@type" "Organization" "name" .)) -}}
   {{- end -}}
   {{- with .Params.repo_url -}}

@@ -34,7 +34,8 @@
       {{- end }}
     </div>
 
-    {{- if or .Params.genres .Params.developer .Params.engine .Params.license .Params.tags }}
+    {{- $developer := strings.TrimSpace (.Params.developer | default "") -}}
+    {{- if or .Params.genres $developer .Params.engine .Params.license .Params.tags }}
       <ul class="game-meta" aria-label="Game metadata">
         {{- with .GetTerms "genres" }}
           <li>
@@ -50,7 +51,7 @@
             <li><span class="game-meta-label">Genre:</span> {{ delimit . ", " }}</li>
           {{- end }}
         {{- end }}
-        {{- with .Params.developer }}
+        {{- with $developer }}
           <li><span class="game-meta-label">Developer:</span> {{ . }}</li>
         {{- end }}
         {{- with .Params.engine }}

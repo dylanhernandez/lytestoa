@@ -22,7 +22,7 @@ screenshots: []
 # Game Metadata & SEO (Schema.org VideoGame)
 genres: ["Puzzle"]
 tags: ["html5", "canvas", "open-source"]
-developer: "LyteCade"
+developer: "" # Optional; hidden when blank
 engine: "HTML5 Canvas / Vanilla JS"
 license: "MIT"
 repo_url: "https://github.com/lytecade"

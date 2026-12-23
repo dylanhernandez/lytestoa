@@ -49,7 +49,8 @@
       </div>
     {{- end }}
 
-    {{- if or .Params.controls .Params.genres .Params.tags .Params.developer .Params.engine .Params.license }}
+    {{- $developer := strings.TrimSpace (.Params.developer | default "") -}}
+    {{- if or .Params.controls .Params.genres .Params.tags $developer .Params.engine .Params.license }}
       <div class="game-panel-grid">
         {{- with .Params.controls }}
           <section class="game-panel" aria-labelledby="{{ $slug }}-play-controls">
@@ -79,7 +80,7 @@
                 <li><span class="game-meta-label">Genre:</span> {{ delimit . ", " }}</li>
               {{- end }}
             {{- end }}
-            {{- with .Params.developer }}
+            {{- with $developer }}
               <li><span class="game-meta-label">Developer:</span> {{ . }}</li>
             {{- end }}
             {{- with .Params.engine }}
