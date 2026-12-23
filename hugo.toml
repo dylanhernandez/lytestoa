@@ -5,6 +5,7 @@
   logo = "logo.webp"
   logo_text = ""
   show_hero_cta = true
+  use_font_awesome = true
 
 [taxonomies]
   genre = "genres"

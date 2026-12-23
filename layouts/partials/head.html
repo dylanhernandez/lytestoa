@@ -66,6 +66,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 
+{{- $useFontAwesome := true -}}
+{{- if isset site.Params "use_font_awesome" -}}
+  {{- $useFontAwesome = site.Params.use_font_awesome -}}
+{{- end -}}
+{{- if $useFontAwesome }}
+<link rel="stylesheet" href="{{ "fontawesome/css/all.min.css" | relURL }}">
+{{- end }}
+
 {{- with resources.Get "css/main.css" -}}
   {{- $css := . | minify | fingerprint -}}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">

@@ -26,7 +26,9 @@
           {{- if not $external -}}
             {{- $href = (strings.TrimPrefix "/" $href) | relURL -}}
           {{- end }}
-          <li><a href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- $icon := strings.TrimSpace (.Params.icon | default "") -}}
+          {{- $iconOnly := and $icon (.Params.icon_only | default false) -}}
+          <li><a href="{{ $href }}"{{ if $iconOnly }} class="nav-icon-link" aria-label="{{ .Name }}" title="{{ .Name }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{- if $iconOnly -}}<i class="{{ $icon }}" aria-hidden="true"></i>{{- else if $icon -}}<i class="{{ $icon }}" aria-hidden="true"></i> <span>{{ .Name }}</span>{{- else -}}{{ .Name }}{{- end -}}</a></li>
         {{- end }}
       {{- else -}}
         <li><a href="{{ "" | relURL }}">Home</a></li>
