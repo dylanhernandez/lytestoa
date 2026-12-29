@@ -73,10 +73,6 @@
       </ul>
     {{- end }}
 
-    <div class="game-content">
-      {{ .Content }}
-    </div>
-
     {{- with .Params.controls }}
       <section class="game-panel" aria-labelledby="{{ $slug }}-howto">
         <h2 id="{{ $slug }}-howto">How to play</h2>
@@ -87,6 +83,10 @@
         </ul>
       </section>
     {{- end }}
+
+    <div class="game-content">
+      {{ .Content }}
+    </div>
 
     {{- with .Params.screenshots }}
       <section aria-labelledby="{{ $slug }}-screenshots">
