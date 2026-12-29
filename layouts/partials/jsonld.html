@@ -45,6 +45,11 @@
   {{- with .Params.license -}}
     {{- $schema = merge $schema (dict "license" .) -}}
   {{- end -}}
+  {{- with .Params.version -}}
+    {{- with (strings.TrimSpace (printf "%v" .)) -}}
+      {{- $schema = merge $schema (dict "softwareVersion" .) -}}
+    {{- end -}}
+  {{- end -}}
   {{- if .Params.playable -}}
     {{- $playURL := (printf "play/%s/" $slug) | absURL -}}
     {{- $schema = merge $schema (dict "potentialAction" (dict "@type" "PlayAction" "target" $playURL)) -}}

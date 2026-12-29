@@ -50,7 +50,11 @@
     {{- end }}
 
     {{- $developer := strings.TrimSpace (.Params.developer | default "") -}}
-    {{- if or .Params.controls .Params.genres .Params.tags $developer .Params.engine .Params.license }}
+    {{- $version := "" -}}
+    {{- with .Params.version -}}
+      {{- $version = strings.TrimSpace (printf "%v" .) -}}
+    {{- end -}}
+    {{- if or .Params.controls .Params.genres .Params.tags $developer .Params.engine $version .Params.license }}
       <div class="game-panel-grid">
         {{- with .Params.controls }}
           <section class="game-panel" aria-labelledby="{{ $slug }}-play-controls">
@@ -85,6 +89,9 @@
             {{- end }}
             {{- with .Params.engine }}
               <li><span class="game-meta-label">Engine:</span> {{ . }}</li>
+            {{- end }}
+            {{- with $version }}
+              <li><span class="game-meta-label">Version:</span> {{ . }}</li>
             {{- end }}
             {{- with .Params.license }}
               <li><span class="game-meta-label">License:</span> {{ . }}</li>

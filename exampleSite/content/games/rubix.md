@@ -20,6 +20,7 @@ genres: ["Puzzle"]
 tags: ["html5", "canvas", "cyberpunk", "open-source"]
 developer: "LyteCade"
 engine: "HTML5 Canvas / Vanilla JS"
+version: "v0.2.0"
 license: "MIT"
 repo_url: "https://github.com/lytecade"
 operating_system: "Web"

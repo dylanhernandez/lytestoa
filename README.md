@@ -9,7 +9,7 @@
 - **Configurable Homepage Hero:** Customize the hero title, tagline, and About heading, and toggle the primary CTA button on or off globally (`show_hero_cta`) or per page, with optional custom URL and label.
 - **Self-Hosted Font Awesome Free Icons:** Bundles Font Awesome Free **v7.3.1** locally under `static/fontawesome/` (toggleable via `use_font_awesome`, default `true`) with optional icon and icon-only rendering for header navigation links.
 - **Flexible Build Hosting:** Host builds locally under `static/builds/<slug>/index.html` or point to an external URL via `build_url` in front matter.
-- **Rich Game Metadata & Taxonomies:** Out-of-the-box support for `genres` and `tags` taxonomies, status badges (`badge`, `is_new`, `featured`), structured `controls` ("How to play"), `screenshots`, optional `developer` (automatically hidden when blank), `engine`, `license`, `repo_url`, and related-games recommendations.
+- **Rich Game Metadata & Taxonomies:** Out-of-the-box support for `genres` and `tags` taxonomies, status badges (`badge`, `is_new`, `featured`), structured `controls` ("How to play"), `screenshots`, optional `developer` (automatically hidden when blank), `engine`, `version`, `license`, `repo_url`, and related-games recommendations.
 - **Built-in SEO & Structured Data:** Generates Open Graph, Twitter Card, and canonical tags alongside Schema.org JSON-LD (`WebSite` on the homepage and `VideoGame` with `PlayAction` on game pages; `author` is omitted when `developer` is blank).
 - **Performance & Integrity:** Built with pure CSS (dark theme via CSS custom properties) and minimal vanilla JavaScript, minified and fingerprinted with Subresource Integrity (SRI) hashes through Hugo Pipes.
 
@@ -149,6 +149,7 @@ menus:
 | `tags` | `[]` | Tag taxonomy terms displayed on detail and play pages. |
 | `developer` | `""` | Optional creator/studio name. Automatically hidden on game/play pages and omitted from JSON-LD when blank. |
 | `engine` | `""` | Optional engine/technology label (e.g., `"HTML5"`). |
+| `version` | `""` | Optional game version string (e.g., `"v1.0.0"`). Hidden on game/play pages and omitted from JSON-LD when blank. |
 | `license` | `""` | Optional license label (e.g., `"MIT"`). |
 | `repo_url` | `""` | Optional repository URL for the "Source Code" button and JSON-LD `codeRepository`. |
 | `controls` | `[]` | List of Markdown control hints shown under "How to play". |

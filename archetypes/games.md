@@ -24,6 +24,7 @@ genres: ["Puzzle"]
 tags: ["html5", "canvas", "open-source"]
 developer: "" # Optional; hidden when blank
 engine: "HTML5 Canvas / Vanilla JS"
+version: "" # Optional; hidden when blank
 license: "MIT"
 repo_url: "https://github.com/lytecade"
 operating_system: "Web Browser"
