@@ -45,6 +45,9 @@ theme = "lytestoa"
   [[module.mounts]]
     source = "static"
     target = "static"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
 
 [[cascade]]
   [cascade.build]

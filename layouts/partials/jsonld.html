@@ -16,10 +16,9 @@
       {{- $slug = .ContentBaseName -}}
     {{- end -}}
   {{- end -}}
-  {{- $img := .Params.cover.image | default site.Params.og_image | default "https://placehold.co/600x400" -}}
-  {{- if not (hasPrefix $img "http") -}}
-    {{- $img = (strings.TrimPrefix "/" $img) | absURL -}}
-  {{- end -}}
+  {{- $imgRaw := .Params.cover.image | default site.Params.og_image | default "https://placehold.co/960x540" -}}
+  {{- $resolvedImg := partial "resolve-image.html" (dict "src" $imgRaw "generateSrcset" false) -}}
+  {{- $img := $resolvedImg.absURL -}}
   {{- $genre := "Game" -}}
   {{- with .Params.genres -}}
     {{- $genre = index . 0 -}}
@@ -49,6 +48,20 @@
     {{- with (strings.TrimSpace (printf "%v" .)) -}}
       {{- $schema = merge $schema (dict "softwareVersion" .) -}}
     {{- end -}}
+  {{- end -}}
+  {{- with (partial "resolve-screenshots.html" .) -}}
+    {{- $shotList := slice -}}
+    {{- range . -}}
+      {{- $obj := dict "@type" "ImageObject" "url" .absURL -}}
+      {{- with .caption -}}
+        {{- $obj = merge $obj (dict "caption" .) -}}
+      {{- end -}}
+      {{- if and (gt .width 0) (gt .height 0) -}}
+        {{- $obj = merge $obj (dict "width" .width "height" .height) -}}
+      {{- end -}}
+      {{- $shotList = $shotList | append $obj -}}
+    {{- end -}}
+    {{- $schema = merge $schema (dict "screenshot" $shotList) -}}
   {{- end -}}
   {{- if .Params.playable -}}
     {{- $playURL := (printf "play/%s/" $slug) | absURL -}}

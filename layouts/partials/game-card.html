@@ -5,10 +5,12 @@
   {{- end -}}
 {{- end -}}
 {{- $playURL := (printf "play/%s/" $slug) | relURL -}}
-{{- $img := .Params.cover.image | default "https://placehold.co/600x400" -}}
-{{- if not (hasPrefix $img "http") -}}
-  {{- $img = (strings.TrimPrefix "/" $img) | relURL -}}
-{{- end -}}
+{{- $cover := partial "resolve-image.html" (dict
+  "src" (.Params.cover.image | default "https://placehold.co/960x540")
+  "widths" (slice 480 800)
+  "sizes" "(min-width: 960px) 340px, (min-width: 640px) 46vw, 94vw"
+  "generateSrcset" true
+) -}}
 {{- $alt := .Params.cover.alt | default (printf "%s screenshot" .Title) -}}
 {{- $summary := .RawSummary | default .Summary | plainify | htmlUnescape -}}
 {{- $statusLabel := .Params.badge -}}
@@ -22,7 +24,16 @@
 
 <article class="game-card">
   <a class="card-thumb-link" href="{{ .RelPermalink }}" aria-label="View {{ .Title }}">
-    <img src="{{ $img }}" alt="{{ $alt }}" width="600" height="400" loading="lazy">
+    <img
+      src="{{ $cover.thumbSrc }}"
+      {{- with $cover.srcset }} srcset="{{ . }}"{{- end }}
+      {{- if $cover.srcset }} sizes="{{ $cover.sizes }}"{{- end }}
+      alt="{{ $alt }}"
+      width="{{ $cover.width | default 960 }}"
+      height="{{ $cover.height | default 540 }}"
+      loading="lazy"
+      decoding="async"
+    >
     {{- with $statusLabel }}
       <span class="status-badge">{{ . }}</span>
     {{- end }}

@@ -12,9 +12,19 @@ build_url: "/builds/rubix/index.html"
 aspect_ratio: "16/9"
 
 cover:
-  image: "https://placehold.co/600x400"
+  image: "https://placehold.co/960x540"
   alt: "Rubix screenshot"
   caption: "Rubix — arcade cyberpunk cube solver"
+screenshots:
+  - image: "https://placehold.co/1280x720/151B28/00E5FF?text=Rubix+Screenshot+1"
+    alt: "Rubix active puzzle solve"
+    caption: "Scrambled 3D cube ready for slice turns"
+  - image: "https://placehold.co/1280x720/151B28/7C4DFF?text=Rubix+Screenshot+2"
+    alt: "Rubix rotated camera view"
+    caption: "Orbit the camera freely to inspect every face"
+  - image: "https://placehold.co/1280x720/151B28/FF007F?text=Rubix+Screenshot+3"
+    alt: "Rubix mid-solve timer view"
+    caption: "Live timer and move counter track your best run"
 
 genres: ["Puzzle"]
 tags: ["html5", "canvas", "cyberpunk", "open-source"]

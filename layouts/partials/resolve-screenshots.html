@@ -1,0 +1,47 @@
+{{- /* Returns a slice of normalized screenshot dicts for the current game page. */ -}}
+{{- $items := slice -}}
+{{- with .Params.screenshots -}}
+  {{- range $idx, $entry := . -}}
+    {{- $rawImg := "" -}}
+    {{- $alt := "" -}}
+    {{- $caption := "" -}}
+    {{- $fmWidth := 0 -}}
+    {{- $fmHeight := 0 -}}
+    {{- if reflect.IsMap $entry -}}
+      {{- $rawImg = strings.TrimSpace (printf "%v" ($entry.image | default "")) -}}
+      {{- with $entry.alt -}}{{- $alt = strings.TrimSpace (printf "%v" .) -}}{{- end -}}
+      {{- with $entry.caption -}}{{- $caption = strings.TrimSpace (printf "%v" .) -}}{{- end -}}
+      {{- with $entry.width -}}{{- $fmWidth = int . -}}{{- end -}}
+      {{- with $entry.height -}}{{- $fmHeight = int . -}}{{- end -}}
+    {{- else -}}
+      {{- $rawImg = strings.TrimSpace (printf "%v" $entry) -}}
+    {{- end -}}
+
+    {{- if $rawImg -}}
+      {{- $resolved := partial "resolve-image.html" (dict
+        "src" $rawImg
+        "widths" (slice 480 800)
+        "sizes" "(min-width: 960px) 348px, (min-width: 640px) 46vw, 94vw"
+        "generateSrcset" true
+      ) -}}
+      {{- $width := $resolved.width -}}
+      {{- $height := $resolved.height -}}
+      {{- if and (eq $width 0) (gt $fmWidth 0) -}}{{- $width = $fmWidth -}}{{- end -}}
+      {{- if and (eq $height 0) (gt $fmHeight 0) -}}{{- $height = $fmHeight -}}{{- end -}}
+      {{- $fallbackAlt := printf "%s gameplay screenshot %d" $.Title (add $idx 1) -}}
+      {{- $finalAlt := $alt | default $caption | default $fallbackAlt -}}
+      {{- $items = $items | append (dict
+        "thumbSrc" $resolved.thumbSrc
+        "fullSrc" $resolved.fullSrc
+        "absURL" $resolved.absURL
+        "srcset" $resolved.srcset
+        "sizes" $resolved.sizes
+        "alt" $finalAlt
+        "caption" $caption
+        "width" $width
+        "height" $height
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

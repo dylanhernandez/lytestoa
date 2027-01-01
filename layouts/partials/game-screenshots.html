@@ -1,0 +1,63 @@
+{{- $screenshots := partial "resolve-screenshots.html" . -}}
+{{- $count := len $screenshots -}}
+{{- if gt $count 0 -}}
+  {{- $slug := .Slug -}}
+  {{- if not $slug -}}
+    {{- with .File -}}
+      {{- $slug = .ContentBaseName -}}
+    {{- end -}}
+  {{- end -}}
+  <section class="game-screenshots" aria-labelledby="{{ $slug }}-screenshots">
+    <h2 class="section-title" id="{{ $slug }}-screenshots">Screenshots</h2>
+    <div class="screenshots-grid">
+      {{- range $idx, $shot := $screenshots }}
+        <figure class="screenshot-card">
+          <a
+            class="screenshot-trigger"
+            href="{{ $shot.fullSrc }}"
+            data-lightbox-trigger
+            data-lightbox-index="{{ $idx }}"
+            data-lightbox-alt="{{ $shot.alt }}"
+            data-lightbox-caption="{{ $shot.caption }}"
+            aria-label="View full-size screenshot {{ add $idx 1 }} of {{ $count }}: {{ $shot.alt }}"
+          >
+            <img
+              src="{{ $shot.thumbSrc }}"
+              {{- with $shot.srcset }} srcset="{{ . }}"{{- end }}
+              {{- if $shot.srcset }} sizes="{{ $shot.sizes }}"{{- end }}
+              alt="{{ $shot.alt }}"
+              {{- if and (gt $shot.width 0) (gt $shot.height 0) }} width="{{ $shot.width }}" height="{{ $shot.height }}"{{- end }}
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="screenshot-zoom-hint" aria-hidden="true">View</span>
+          </a>
+          {{- with $shot.caption }}
+            <figcaption>{{ . }}</figcaption>
+          {{- end }}
+        </figure>
+      {{- end }}
+    </div>
+
+    <dialog class="screenshot-lightbox" data-screenshot-lightbox aria-label="{{ .Title }} screenshots viewer">
+      <div class="screenshot-lightbox-inner">
+        <div class="screenshot-lightbox-bar">
+          <span class="screenshot-lightbox-counter" data-lightbox-counter aria-live="polite">1 / {{ $count }}</span>
+          <button type="button" class="btn screenshot-lightbox-close" data-lightbox-close aria-label="Close screenshot viewer">Close</button>
+        </div>
+        <div class="screenshot-lightbox-stage">
+          {{- if gt $count 1 }}
+            <button type="button" class="btn screenshot-lightbox-nav screenshot-lightbox-prev" data-lightbox-prev aria-label="Previous screenshot">&lsaquo;</button>
+          {{- end }}
+          <figure class="screenshot-lightbox-figure">
+            <img class="screenshot-lightbox-img" data-lightbox-img src="" alt="" decoding="async">
+            <figcaption class="screenshot-lightbox-caption" data-lightbox-caption hidden></figcaption>
+          </figure>
+          {{- if gt $count 1 }}
+            <button type="button" class="btn screenshot-lightbox-nav screenshot-lightbox-next" data-lightbox-next aria-label="Next screenshot">&rsaquo;</button>
+          {{- end }}
+        </div>
+      </div>
+    </dialog>
+  </section>
+{{- end -}}

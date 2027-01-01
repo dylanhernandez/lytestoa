@@ -11,6 +11,7 @@
 - **Flexible Build Hosting:** Host builds locally under `static/builds/<slug>/index.html` or point to an external URL via `build_url` in front matter.
 - **Rich Game Metadata & Taxonomies:** Out-of-the-box support for `genres` and `tags` taxonomies, status badges (`badge`, `is_new`, `featured`), structured `controls` ("How to play"), `screenshots`, optional `developer` (automatically hidden when blank), `engine`, `version`, `license`, `repo_url`, and related-games recommendations.
 - **Built-in SEO & Structured Data:** Generates Open Graph, Twitter Card, and canonical tags alongside Schema.org JSON-LD (`WebSite` on the homepage and `VideoGame` with `PlayAction` on game pages; `author` is omitted when `developer` is blank).
+- **Screenshots Gallery & Lightbox:** Optional game screenshots section rendered beneath the game's About content with responsive grid layout, lazy loading, native `<dialog>` lightbox viewer (keyboard arrows, Escape, backdrop close, focus restore), Hugo Pipes WebP `srcset` optimization (with `static/` and external URL fallback), and Schema.org `VideoGame.screenshot` JSON-LD.
 - **Performance & Integrity:** Built with pure CSS (dark theme via CSS custom properties) and minimal vanilla JavaScript, minified and fingerprinted with Subresource Integrity (SRI) hashes through Hugo Pipes.
 
 ## Theme Structure
@@ -22,13 +23,14 @@ lytestoa/
 │   └── games.md           # Game entry archetype with full front matter
 ├── assets/
 │   ├── css/main.css       # Theme stylesheet and design tokens
+│   ├── js/screenshots.js  # Optional screenshot lightbox controller
 │   └── js/stage.js        # Playable stage fullscreen & focus handler
 ├── exampleSite/           # Reference site configuration, sample games, and builds
 ├── layouts/
 │   ├── _default/          # Base, list, single, and taxonomy templates
 │   ├── games/             # Game gallery list and detail page templates
 │   ├── play/              # Playable iframe stage template
-│   ├── partials/          # Header, footer, head/meta, game-card, and JSON-LD
+│   ├── partials/          # Header, footer, head/meta, game-card, screenshots, image resolver, and JSON-LD
 │   └── index.html         # Homepage hero, game gallery, and About section
 ├── static/
 │   ├── fontawesome/       # Self-hosted Font Awesome Free v7.3.1 CSS, webfonts & license
@@ -61,6 +63,8 @@ module:
       target: content/play
     - source: static
       target: static
+    - source: assets
+      target: assets
 ```
 
 #### Option 2: `themes/` Directory
@@ -153,7 +157,7 @@ menus:
 | `license` | `""` | Optional license label (e.g., `"MIT"`). |
 | `repo_url` | `""` | Optional repository URL for the "Source Code" button and JSON-LD `codeRepository`. |
 | `controls` | `[]` | List of Markdown control hints shown under "How to play". |
-| `screenshots` | `[]` | Optional list of screenshot objects (`image`, optional `caption`). |
+| `screenshots` | `[]` | Optional list of screenshot objects (`image`, optional `alt`, `caption`, `width`, `height`) or image path strings. Rendered beneath the About content with a responsive grid, `<dialog>` lightbox, and JSON-LD `screenshot` entries. |
 | `operating_system` | `"Web"` | Schema.org `operatingSystem` value. |
 | `application_category` | `"Game"` | Schema.org `applicationCategory` value. |
 
@@ -165,7 +169,15 @@ Create a new game page using the bundled archetype:
 hugo new games/my-game.md
 ```
 
-Place your HTML5 game build at `static/builds/my-game/index.html` (or specify `build_url` in front matter), then configure `summary`, `playable`, `aspect_ratio`, `cover`, `genres`, `tags`, and `controls`.
+Place your HTML5 game build at `static/builds/my-game/index.html` (or specify `build_url` in front matter), then configure `summary`, `playable`, `aspect_ratio`, `cover`, `screenshots`, `genres`, `tags`, and `controls`.
+
+### Screenshots & Media Best Practices
+
+Store game cover and screenshot images under `assets/images/games/<slug>/` (with the `assets` mount enabled in your site config) rather than Hugo Page Bundles under `content/games/<slug>/`:
+
+- Because `content/games` is mounted to `content/play`, keeping images under `assets/` prevents duplicating image files into `/play/<slug>/`.
+- Images resolved from `assets/` automatically get fingerprinted cache-busting URLs, intrinsic `width`/`height` attributes, and responsive WebP `srcset` variants on Hugo Extended.
+- Paths under `static/` and external `http(s)://` URLs remain supported as automatic fallbacks.
 
 ## Previewing the Example Site
 

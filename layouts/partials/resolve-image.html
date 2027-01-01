@@ -1,0 +1,73 @@
+{{- /*
+  Resolves an image path (external URL, Hugo asset under assets/, or static/ fallback).
+  Input dict keys:
+    - src (string): image path or URL
+    - widths (slice of ints, optional): responsive WebP widths for srcset
+    - sizes (string, optional): CSS sizes attribute
+    - generateSrcset (bool, optional, default true): emit resize variants when in assets/
+*/ -}}
+{{- $src := strings.TrimSpace (printf "%v" (.src | default "")) -}}
+{{- $widths := .widths | default (slice) -}}
+{{- $sizes := .sizes | default "" -}}
+{{- $generateSrcset := true -}}
+{{- if isset . "generateSrcset" -}}
+  {{- $generateSrcset = .generateSrcset -}}
+{{- end -}}
+
+{{- $thumbSrc := "" -}}
+{{- $fullSrc := "" -}}
+{{- $absURL := "" -}}
+{{- $srcset := "" -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+
+{{- if $src -}}
+  {{- $isExternal := or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}
+  {{- if $isExternal -}}
+    {{- $thumbSrc = $src -}}
+    {{- $fullSrc = $src -}}
+    {{- $absURL = $src -}}
+  {{- else -}}
+    {{- $clean := strings.TrimPrefix "/" $src -}}
+    {{- with resources.Get $clean -}}
+      {{- $res := . -}}
+      {{- $full := $res | fingerprint -}}
+      {{- $fullSrc = $full.RelPermalink -}}
+      {{- $absURL = $full.Permalink -}}
+      {{- $thumbSrc = $full.RelPermalink -}}
+      {{- if and (ne $res.MediaType.SubType "svg") (gt $res.Width 0) -}}
+        {{- $width = $res.Width -}}
+        {{- $height = $res.Height -}}
+        {{- if and $generateSrcset hugo.IsExtended (gt (len $widths) 0) -}}
+          {{- $set := slice -}}
+          {{- range $widths -}}
+            {{- $w := int . -}}
+            {{- if gt $res.Width $w -}}
+              {{- $resized := $res.Resize (printf "%dx webp q82" $w) -}}
+              {{- $set = $set | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+              {{- $thumbSrc = $resized.RelPermalink -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $res.Width) -}}
+          {{- if gt (len $set) 1 -}}
+            {{- $srcset = delimit $set ", " -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $thumbSrc = $clean | relURL -}}
+      {{- $fullSrc = $thumbSrc -}}
+      {{- $absURL = $clean | absURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict
+  "thumbSrc" $thumbSrc
+  "fullSrc" $fullSrc
+  "absURL" $absURL
+  "srcset" $srcset
+  "sizes" $sizes
+  "width" $width
+  "height" $height
+) -}}

@@ -19,13 +19,12 @@
   {{- $canonical = (printf "games/%s/" $slug) | absURL -}}
 {{- end -}}
 
-{{- $ogImage := site.Params.og_image | default "https://placehold.co/600x400" -}}
+{{- $ogImageRaw := site.Params.og_image | default "https://placehold.co/960x540" -}}
 {{- with .Params.cover.image -}}
-  {{- $ogImage = . -}}
+  {{- $ogImageRaw = . -}}
 {{- end -}}
-{{- if not (hasPrefix $ogImage "http") -}}
-  {{- $ogImage = (strings.TrimPrefix "/" $ogImage) | absURL -}}
-{{- end -}}
+{{- $resolvedOG := partial "resolve-image.html" (dict "src" $ogImageRaw "generateSrcset" false) -}}
+{{- $ogImage := $resolvedOG.absURL -}}
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

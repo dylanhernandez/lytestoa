@@ -12,12 +12,17 @@ playable: true
 build_url: ""
 aspect_ratio: "16/9" # e.g., "16/9", "4/3", "1/1"
 
-# Media
+# Media (store under assets/images/games/<slug>/ for Hugo Pipes WebP srcset)
 cover:
-  image: "https://placehold.co/600x400"
+  image: "https://placehold.co/960x540"
   alt: "{{ replace .File.ContentBaseName "-" " " | title }} screenshot"
   caption: "{{ replace .File.ContentBaseName "-" " " | title }}"
 screenshots: []
+# Example:
+# screenshots:
+#   - image: "/images/games/{{ .File.ContentBaseName }}/screenshot-1.webp"
+#     alt: "{{ replace .File.ContentBaseName "-" " " | title }} gameplay screenshot 1"
+#     caption: "Brief caption describing the gameplay moment"
 
 # Game Metadata & SEO (Schema.org VideoGame)
 genres: ["Puzzle"]

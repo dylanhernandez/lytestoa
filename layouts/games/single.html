@@ -8,18 +8,29 @@
     {{- end -}}
   {{- end -}}
   {{- $playURL := (printf "play/%s/" $slug) | relURL -}}
-  {{- $img := .Params.cover.image | default "https://placehold.co/600x400" -}}
-  {{- if not (hasPrefix $img "http") -}}
-    {{- $img = (strings.TrimPrefix "/" $img) | relURL -}}
-  {{- end -}}
+  {{- $cover := partial "resolve-image.html" (dict
+    "src" (.Params.cover.image | default "https://placehold.co/960x540")
+    "widths" (slice 480 720 960)
+    "sizes" "(min-width: 760px) 720px, 94vw"
+    "generateSrcset" true
+  ) -}}
   {{- $alt := .Params.cover.alt | default (printf "%s screenshot" .Title) -}}
   {{- $caption := .Params.cover.caption | default .Title -}}
 
   <article class="game-detail">
     <h1 class="section-title">{{ .Title }}</h1>
 
-    <figure>
-      <img src="{{ $img }}" alt="{{ $alt }}" width="600" height="400">
+    <figure class="game-cover">
+      <img
+        src="{{ $cover.thumbSrc }}"
+        {{- with $cover.srcset }} srcset="{{ . }}"{{- end }}
+        {{- if $cover.srcset }} sizes="{{ $cover.sizes }}"{{- end }}
+        alt="{{ $alt }}"
+        width="{{ $cover.width | default 960 }}"
+        height="{{ $cover.height | default 540 }}"
+        fetchpriority="high"
+        decoding="async"
+      >
       <figcaption>{{ $caption }}</figcaption>
     </figure>
 
@@ -95,25 +106,7 @@
       {{ .Content }}
     </div>
 
-    {{- with .Params.screenshots }}
-      <section aria-labelledby="{{ $slug }}-screenshots">
-        <h2 id="{{ $slug }}-screenshots">Screenshots</h2>
-        <div class="gallery">
-          {{- range . }}
-            {{- $sImg := .image | default . -}}
-            {{- if not (hasPrefix $sImg "http") -}}
-              {{- $sImg = (strings.TrimPrefix "/" $sImg) | relURL -}}
-            {{- end }}
-            <figure>
-              <img src="{{ $sImg }}" alt="{{ $.Title }} screenshot" loading="lazy">
-              {{- with .caption }}
-                <figcaption>{{ . }}</figcaption>
-              {{- end }}
-            </figure>
-          {{- end }}
-        </div>
-      </section>
-    {{- end }}
+    {{- partial "game-screenshots.html" . -}}
 
     {{- $related := where (where site.RegularPages "Section" "games") "RelPermalink" "ne" .RelPermalink | first 3 -}}
     {{- if gt (len $related) 0 }}
@@ -129,4 +122,13 @@
 
     <p class="back-home"><a href="{{ "" | relURL }}">&larr; Back to all games</a></p>
   </article>
+{{- end -}}
+
+{{- define "scripts" -}}
+  {{- if gt (len (partial "resolve-screenshots.html" .)) 0 -}}
+    {{- with resources.Get "js/screenshots.js" -}}
+      {{- $js := . | minify | fingerprint -}}
+      <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
